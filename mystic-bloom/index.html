@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mystic Bloom</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Quicksand&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- Background Canvas for glowing particles or petals -->
+  <canvas id="bloomCanvas"></canvas>
+
+  <div class="game-container">
+
+    <!-- Header -->
+    <div class="realm-header">
+      <h1 class="realm-title">Mystic Bloom</h1>
+      <p class="realm-tagline">Where Rhythm Finds Magic</p>
+    </div>
+
+    <!-- How to Play Toggle -->
+    <button class="instruction-button" onclick="toggleHowToPlay(event)">How to Play</button>
+
+    <!-- Instruction Box -->
+    <div class="how-to-play" id="howToPlay">
+      <h3>🌸 Enter the Garden</h3>
+      <p>Each bloom carries a rhythm. Follow its pulse.</p>
+      <p><strong>Watch. Listen. Bloom.</strong></p>
+      <p>Mystic Bloom helps you grow your memory one petal at a time.</p>
+      <p>Repeat the sequences and unlock layers of melodic harmony.</p>
+      <p><em>Let your mind flow. Let the rhythm bloom.</em></p>
+    </div>
+
+    <!-- Game Buttons -->
+    <div class="game-buttons">
+      <button class="btn pastel-pink" id="pastel-pink"></button>
+      <button class="btn pastel-mint" id="pastel-mint"></button>
+      <button class="btn pastel-lavender" id="pastel-lavender"></button>
+      <button class="btn pastel-blue" id="pastel-blue"></button>
+    </div>
+
+    <!-- Level Title -->
+    <p id="level-title">Press Any Key To Start</p>
+
+    <!-- Back Button -->
+    <a href="../selector.html" class="back-button">← Back to Selector</a>
+
+  </div>
+
+  <script src="script.js"></script>
+
+  <!-- Toggle Instruction Script -->
+  <script>
+    function toggleHowToPlay(event) {
+      event.stopPropagation();
+      const box = document.getElementById("howToPlay");
+      box.style.display = box.style.display === "block" ? "none" : "block";
+    }
+
+    // Optional: Bloom Particles Background (petal drift effect)
+    const canvas = document.getElementById("bloomCanvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const petals = [];
+
+    for (let i = 0; i < 60; i++) {
+      petals.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 1,
+        d: Math.random() * 2 + 0.5
+      });
+    }
+
+    function drawPetals() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(255, 182, 193, 0.3)";
+      ctx.beginPath();
+      petals.forEach(petal => {
+        ctx.moveTo(petal.x, petal.y);
+        ctx.arc(petal.x, petal.y, petal.r, 0, Math.PI * 2);
+      });
+      ctx.fill();
+      updatePetals();
+    }
+
+    function updatePetals() {
+      petals.forEach(petal => {
+        petal.y += petal.d;
+        petal.x += Math.sin(petal.y * 0.01);
+        if (petal.y > canvas.height) {
+          petal.y = 0;
+          petal.x = Math.random() * canvas.width;
+        }
+      });
+    }
+
+    function animate() {
+      drawPetals();
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+
+</body>
+</html>
+
+
+
+
+
+

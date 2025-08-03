@@ -1,0 +1,197 @@
+body {
+  margin: 0;
+  background-color: #fffde6;
+  color: #f893c4bc;
+  font-family: 'Orbitron', sans-serif;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+h1 {
+  font-size: 10rem;
+  margin-block-end: 20px;
+  color: #ba68c8;
+  text-shadow: 0 0 10px #e1bee7;
+}
+
+.game-container {
+   position: relative;
+  z-index: 1;
+  padding: 20px;
+  text-align: center;
+}
+
+.realm-header {
+  margin-block-end: 20px;
+  text-align: center;
+}
+
+.realm-title {
+  font-size: 48px;
+  color: #ff4081;
+}
+
+.realm-tagline {
+  font-size: 1.2rem;
+  color: #b76e79;
+  margin-block-end: 20px;
+  align-items: center;
+}
+
+
+.instruction-button {
+  background-color: #ffb6c1;
+  border: none;
+  padding: 10px 20px;
+  margin-block-end: 10px;
+  cursor: pointer;
+  border-radius: 20px;
+  font-size: 1rem;
+}
+
+.how-to-play {
+  background: rgba(255, 240, 245, 0.85);
+  border: 1px solid #f4a4c0;
+  padding: 15px;
+  margin: 10px auto;
+  inline-size: 60%;
+  border-radius: 12px;
+  display: none;
+}
+
+.game-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 150px);
+  grid-gap: 30px;
+  justify-content: center;
+  margin-block-start: 30px;
+}
+
+.btn {
+  inline-size: 150px;
+  block-size: 150px;
+  border-radius: 20px;
+  border: none;
+  font-size: 18px;
+  color: rgb(14, 11, 11);
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+
+#pastel-pink {
+  background-color: #ffc1e3;
+  box-shadow: 0 0 15px #ffc1e3a0;
+}
+
+#pastel-mint {
+  background-color: #c1fff2;
+  box-shadow: 0 0 15px #c1fff2a0;
+}
+
+#pastel-lavender {
+  background-color: #e6ccff;
+  box-shadow: 0 0 15px #e6ccffa0;
+}
+
+#pastel-blue{
+  background-color: #6bceee;
+  box-shadow: 0 0 15px #ffe0b2a0;
+}
+
+
+#level-title {
+  margin: 1rem 0;
+  font-size: 1.2rem;
+  color: #6a1b9a;
+}
+
+.back-button {
+  display: inline-block;
+  margin-block-start: 30px;
+  text-decoration: none;
+  color: #f98ec2;
+  font-size: 30px;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.back-button:hover {
+  background-color: #f2efef;
+  color: #0e0e0e;
+}
+
+
+.container{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 1.5rem;
+  justify-content: center;
+  align-items: center;
+  place-items: center; 
+  inline-size: fit-content;
+  margin: 2rem auto;
+}
+
+
+
+
+
+.bloom-trail::after {
+  content: '';
+  position: absolute;
+  inset-block-start: -50%;
+  inset-inline-start: -50%;
+  inline-size: 200%;
+  block-size: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 80%);
+  animation: bloom 0.5s ease-out;
+  pointer-events: none;
+}
+
+
+#bloomCanvas {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: -1;
+}
+
+@keyframes bloom {
+  from { transform: scale(1); opacity: 20; }
+  to { transform: scale(2.5); opacity: 0; }
+}
+
+
+.pressed {
+  transform: scale(0.9);
+  filter: brightness(120%);
+}
+
+@media (max-width: 400px) {
+  .game-buttons {
+    grid-template-columns: repeat(2, 120px);
+    gap: 15px;
+  }
+
+  .btn {
+    inline-size: 120px;
+    block-size: 120px;
+  }
+}
+
+
+.btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255, 182, 193, 0.6);
+}
+
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.btn.pulse {
+  animation: pulse 1s infinite;
+}

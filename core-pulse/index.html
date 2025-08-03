@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Core Pulse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="game-container">
+
+    <!-- Title + Tagline -->
+    <div class="realm-header">
+      <h1 class="realm-title">Core Pulse</h1>
+      <p class="realm-tagline">The Origin of All Patterns</p>
+    </div>
+
+    <!-- How to Play Button -->
+    <button class="instruction-button" onclick="toggleHowToPlay(event)">How to Play</button>
+
+    <!-- Instruction Box -->
+    <div class="how-to-play" id="howToPlay">
+      <h3>🎵 Listen. Watch. Remember. Repeat.</h3>
+      <p>In the Core Pulse zone, patterns echo from the heart of rhythm itself. A light flashes. A sound follows. This is the Pulse.</p>
+      <p>Your task is simple: <strong>Repeat The Sequence</strong> — every beat, every flash — exactly as it appeared.</p>
+      <p><em>Trust your memory. Feel the rhythm. Beat the Pattern.</em></p>
+    </div>
+
+    <!-- Game Buttons -->
+    <div class="game-buttons">
+      <div class="btn" id="red"></div>
+      <div class="btn" id="green"></div>
+      <div class="btn" id="blue"></div>
+      <div class="btn" id="yellow"></div>
+    </div>
+
+    <!-- Game Level -->
+    <p id="level-title">Press Any Key To Start</p>
+
+    <!-- Back Button -->
+    <a href="../selector.html" class="back-button">← Back to Selector</a>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

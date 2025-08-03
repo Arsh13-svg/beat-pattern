@@ -1,0 +1,143 @@
+body {
+  margin: 0;
+  font-family: 'VT323', monospace;
+  background-color: black;
+  color: #fff;
+  overflow-x: hidden;
+  overflow-y: auto; 
+}
+
+canvas {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: -1;
+}
+
+.game-container {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+  text-align: center;
+}
+
+.realm-header {
+  margin-block-end: 20px;
+}
+
+.realm-title {
+  font-size: 48px;
+  color: #ffffff;
+  text-shadow: 0 0 10px #1f1d1f;
+}
+
+.realm-tagline {
+  font-size: 20px;
+  color: #ccc;
+}
+
+.instruction-button {
+  background-color: #222;
+  color: #0ff;
+  border: 1px solid #0ff;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.how-to-play {
+  display: none;
+  background-color: #111;
+  padding: 10px;
+  border: 1px solid #0ff;
+  margin: 20px auto;
+  max-inline-size: 400px;
+}
+
+.game-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 150px);
+  grid-gap: 30px;
+  justify-content: center;
+  margin-block-start: 30px;
+}
+
+.btn {
+  inline-size: 150px;
+  block-size: 150px;
+  border-radius: 20px;
+  border: none;
+  font-size: 18px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+#hot-pink {
+  background-color: #ff00ff;
+  box-shadow: 0 0 20px #ff00ff;
+}
+#electric-blue {
+  background-color: #00ffff;
+  box-shadow: 0 0 20px #00ffff;
+}
+#purple-glitch {
+  background-color: #9d0bf1;
+  box-shadow: 0 0 20px #9d0bf1;
+}
+#orange-glitch {
+  background-color: #ffa500;
+  box-shadow: 0 0 20px #ffa500;
+}
+
+#level-title {
+  font-size: 24px;
+  color: #fff;
+  text-shadow: 0 0 5px #0ff;
+}
+
+.back-button {
+  color: rgb(139, 169, 208);
+  text-decoration: none;
+  font-size: 30px;
+  margin-block-start: 20px;
+  display: inline-block;
+}
+.back-button:hover {
+  background-color: #444;
+  color: #fff;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 1.5rem;
+  justify-content: center;
+  align-items: center;
+  place-items: center; 
+  inline-size: fit-content;
+  margin: 2rem auto;
+}
+
+
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.05);
+  mix-blend-mode: screen;
+  animation: glitchEffect 1s infinite;
+  pointer-events: none;
+}
+
+@keyframes glitchEffect {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(2px, -2px); }
+  60% { transform: translate(-1px, 1px); }
+  80% { transform: translate(1px, -1px); }
+  100% { transform: translate(0, 0); }
+}
+
+

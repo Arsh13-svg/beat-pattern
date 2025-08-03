@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Glitch Grid</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Glitchy Background Canvas -->
+  <canvas id="glitchCanvas"></canvas>
+
+  <!-- Game Container -->
+  <div class="game-container">
+
+    <!-- Header -->
+    <div class="realm-header">
+      <h1 class="realm-title">Glitch Grid</h1>
+      <p class="realm-tagline"> Where Error Remembers </p>
+    </div>
+
+    <!-- Instruction Toggle -->
+    <button class="instruction-button" onclick="toggleHowToPlay(event)">How to Play</button>
+
+    <!-- Instruction Box -->
+    <div class="how-to-play" id="howToPlay">
+      <h3>⚡ Enter the Glitch</h3>
+      <p>Signals scramble. Patterns distort.</p>
+      <p><strong>Watch the flickers. Hear the tones. Trust the glitch.</strong></p>
+      <p>Repeat the sequence exactly — but beware, it might twist.</p>
+      <p><em>Decode the distortion. Sync with the system. Beat the Pattern.</em></p>
+    </div>
+
+    <!-- Game Buttons -->
+
+      <div class="container">
+    <button class="btn electric-blue" id="electric-blue"></button>
+    <button class="btn hot-pink" id="hot-pink"></button>
+    <button class="btn orange-glitch" id="orange-glitch"></button>
+    <button class="btn purple-glitch" id="purple-glitch"></button>
+  </div>
+
+    <!-- Game Level -->
+    <p id="level-title">Press Any Key To Start</p>
+
+    <!-- Back Button -->
+    <a href="../selector.html" class="back-button">← Back to Selector</a>
+
+  </div>
+
+  <script src="script.js"></script>
+
+  <!-- Toggle Script -->
+  <script>
+    function toggleHowToPlay(event) {
+      event.stopPropagation();
+      const box = document.getElementById("howToPlay");
+      box.style.display = box.style.display === "block" ? "none" : "block";
+    }
+
+    //  Glitchy Canvas Effect
+    const canvas = document.getElementById("glitchCanvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    function drawGlitch() {
+      for (let i = 0; i < 50; i++) {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height;
+        const w = Math.random() * 100;
+        const h = Math.random() * 4;
+        ctx.fillStyle = `rgba(${Math.random()*255},${Math.random()*255},${Math.random()*255},0.1)`;
+        ctx.fillRect(x, y, w, h);
+      }
+    }
+
+    function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawGlitch();
+      requestAnimationFrame(loop);
+    }
+
+    loop();
+  </script>
+</body>
+</html>
+
+
+
+
+

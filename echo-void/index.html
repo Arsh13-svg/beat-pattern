@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Echo Void</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+
+
+<body>
+
+  <canvas id="starfield"></canvas>
+
+
+<div class="game-container">
+
+    <!-- Title + Tagline -->
+    <div class="realm-header">
+      <h1 class="realm-title">Echo Void</h1>
+      <p class="realm-tagline">Where Silence Remembers</p>
+    </div>
+
+    <!-- How to Play Button -->
+    <button class="instruction-button" onclick="toggleHowToPlay(event)">How to Play</button>
+
+    <!-- Instruction Box -->
+    <div class="how-to-play" id="howToPlay">
+      <h3>🪐Enter The Void</h3>
+      <p>In the silence between beats, the echoes wait.</p>
+      <p><strong>Watch. </strong><strong>Listen.</strong><strong>Remember.</strong>
+        <p>Echo-Void is where lost signals repeat in patterns.</p>
+<p>Repeat the sequence exactly as it appears — sound by sound, pulse by pulse.</p>
+      <p><em>Master the echo. Shape the silence. Beat the Pattern.</em></p>
+    </div>
+   
+    
+
+    <!-- Game Buttons -->
+    <div class="game-buttons">
+      <div class="btn" id="red"></div>
+      <div class="btn" id="green"></div>
+      <div class="btn" id="blue"></div>
+      <div class="btn" id="yellow"></div>
+    </div>
+
+    <!-- Game Level -->
+    <p id="level-title">Press Any Key To Start</p>
+
+    <!-- Back Button -->
+    <a href="../selector.html" class="back-button">← Back to Selector</a>
+
+
+  </div>
+
+  <script src="script.js">
+    function toggleHowToPlay(event) {
+      event.stopPropagation();
+      const box= document.getElementById("howToPlay");
+      box.style.display= box.style.display === "block" ? "none" : "block";
+    }
+  </script>
+</body>
+</html>

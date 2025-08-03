@@ -1,0 +1,352 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+body {
+  margin: 0;
+  font-family: 'Orbitron', sans-serif;
+  background: radial-gradient(circle at center, #0a0f2c 0%, #02040f 100%);
+  color: #fff;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  align-items: center;
+  
+}
+
+.realm-header {
+  font-size: 3.5rem;
+  color: #66f7ff;
+  text-shadow: 0 0 15px #66f7ff, 0 0 30px #1de2ff;
+  margin-block-end: 0.5rem;
+  text-align: center;
+}
+
+.h1 {
+  font-size: 3rem;
+  background: linear-gradient(90deg, #0fffc1, #6c63ff, #ff72d0);
+  background-clip: text;
+  color: transparent;
+  animation: pulseHeader 4s infinite;
+  align-items: center;
+}
+
+.realm-tagline {
+    font-size: 1.5rem;
+  color: #e0c3fc;
+  text-shadow: 0 0 10px #e0c3fc, 0 0 20px #ff8ec7;
+  margin-block-end: 1rem;
+}
+
+@keyframes pulseHeader {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* How to Play Button */
+.how-to-play-btn{
+  padding: 12px 25px;
+  margin-block-end: 1rem;
+  background: linear-gradient(145deg, #66f7ff, #1de2ff);
+  color: #0a0f2c;
+  font-weight: bold;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 0 15px #66f7ff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  align-items: center;
+  display: inline-block;
+  margin-block-start: 1rem;
+  font-size: medium;
+
+}
+
+.how-to-play-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 25px #66f7ff, 0 0 40px #1de2ff;
+}
+
+
+/* Modal Styling */
+.modal-overlay {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  background: rgba(10, 15, 44, 0.95);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-content {
+  background: #14162b;
+  border: 2px solid #00f7ff;
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 0 20px #00f7ff;
+  max-inline-size: 600px;
+  color: #c0faff;
+  text-align: start;
+}
+
+.modal-title {
+  font-size: 1.8rem;
+  color: #66f7ff;
+  margin-block-end: 1rem;
+  text-align: center;
+}
+
+.modal-description {
+  line-height: 1.6;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.close-btn {
+  margin-block-start: 1.5rem;
+  padding: 10px 25px;
+  background: #ff4f91;
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.close-btn:hover {
+  background: #ff6fa9;
+}
+
+
+.start-hint {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #ccc;
+  margin-block-start: -1rem;
+  margin-block-end: 2rem;
+  animation: flicker 2s infinite;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+.start-hint.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.energy-bar-container {
+  text-align: center;
+  margin-block-start: 20px;
+}
+
+.energy-bar {
+  inline-size: 200px;
+  block-size: 20px;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 0 auto;
+  background-color: #222;
+}
+
+.energy-bar .fill {
+  block-size: 100%;
+  inline-size: 100%;
+  background: linear-gradient(90deg, #00f2ff, #3a86ff);
+  transition: width 0.4s ease-in-out;
+}
+
+
+.scoreboard {
+  text-align: center;
+  font-size: 1.2rem;
+  margin-block-end: 10px;
+}
+
+
+
+#button-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 20px;
+  justify-items: center;
+  max-inline-size: 300px;
+  margin: 2rem auto;
+}
+
+.color-btn {
+  inline-size: 100px;
+  block-size: 100px;
+  border-radius: 20px;
+  box-shadow: 0 0 10px #ffffff60;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#pink { background: #ff6ec7; }
+#green { background: #08fdd8; }
+#orange { background: #ffb347; }
+#lavender { background: #d580ff; }
+
+.color-btn.lit {
+  box-shadow: 0 0 20px white, 0 0 40px white;
+  transform: scale(1.05);
+}
+
+.color-btn:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 20px #66f7ff, 0 0 30px #1de2ff;
+}
+
+.back-btn {
+  background: linear-gradient(145deg, #ffc3a0, #ffafbd);
+  color: #02040f;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inline-size: 200%;
+  block-size: 200%;
+  background: linear-gradient(120deg, rgba(255,255,255,0.1), transparent);
+  transform: rotate(45deg) translate(-50%, -50%);
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn.active::after {
+  opacity: 1;
+  animation: streak 0.4s linear forwards;
+}
+
+@keyframes streak {
+  0% { transform: rotate(45deg) translate(-100%, -100%); }
+  100% { transform: rotate(45deg) translate(100%, 100%); }
+}
+
+.game-settings {
+  margin: 2rem auto;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+#toggleModeBtn,
+#hintBtn {
+  padding: 10px 20px;
+  border-radius: 20px;
+  background-color: #1de2ff;
+  color: #0a0f2c;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 0 10px #1de2ff;
+}
+
+#hintBtn:disabled {
+  background-color: #3b4d5e;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+
+
+#cosmicCanvas {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+
+
+
+.controls {
+  text-align: center;
+  margin-block: 1.5rem;
+}
+
+
+#freezeBtn {
+  padding: 10px 25px;
+  margin: 0.5rem;
+  font-size: 1rem;
+  border-radius: 20px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 10px #fff;
+  transition: 0.3s ease;
+  display: inline-block;
+}
+
+
+
+#freezeBtn {
+  background-color: #bbb;
+  color: #444;
+}
+
+#freezeBtn:disabled {
+  background-color: #666;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Cosmic Canvas */
+#cosmicCanvas {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: -1;
+}
+
+
+.back-container {
+  text-align: center;
+  margin-block-start: 2rem;
+}
+
+.glow {
+  box-shadow: 0 0 20px #ff8ec7, 0 0 40px #ff8ec7;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.glow:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px #ffc3a0, 0 0 60px #ffafbd;
+}
+
+
+
+.energy-bar-container.hidden,
+#hintBtn.hidden,
+#freezeBtn.hidden {
+  display: none;
+}

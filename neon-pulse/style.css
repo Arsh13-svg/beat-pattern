@@ -1,0 +1,214 @@
+body {
+  background: #000814;
+  color: #ffffff;
+  font-family: 'Orbitron', sans-serif;
+  text-align: center;
+  user-select: none;
+  transition: background 0.3s ease;
+  overflow-y: auto;      
+  block-size: auto;          
+}
+
+h1 {
+  font-size: 3rem;
+  margin-block-start: 2rem;
+  text-shadow: 0 0 20px #39ff14;
+}
+
+#level-title {
+  margin: 2rem 0;
+  font-size: 1.5 rem;
+  color: #ccc;
+}
+
+.toggle-container {
+  margin: 20px auto;
+  font-size: 1.2rem;
+  color: #aaa;
+  margin-block-end: 10px;
+}
+
+#high-score {
+  margin-block-start: 10px;
+  color: #00ffcc;
+  font-size: 1rem;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2x2 grid */
+  gap: 1.5rem;
+  justify-content: center;
+  align-content: center;
+  inline-size: fit-content;
+  margin: 2rem auto;
+}
+
+
+/* Base button style */
+.neon-button {
+  inline-size: 150px;
+  block-size: 150px;
+  border-radius: 20px;
+  border: none;
+  font-size: 18px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+
+
+
+/* Pink Neon */
+.pink {
+  background-color: #ff4dff;
+  box-shadow: 0 0 15px #ff4dff, 0 0 30px #ff1aff;
+}
+
+/* Teal Neon */
+.teal {
+  background-color: #1affff;
+  box-shadow: 0 0 15px #1affff, 0 0 30px #00e6e6;
+}
+
+/* Orange Neon */
+.orange {
+  background-color: #ff9933;
+  box-shadow: 0 0 15px #ff9933, 0 0 30px #ff6600;
+}
+
+/* Violet Neon */
+.violet {
+  background-color: #b266ff;
+  box-shadow: 0 0 15px #b266ff, 0 0 30px #9933ff;
+}
+
+/* Active effect */
+.pressed {
+  transform: scale(0.95);
+  box-shadow: 0 0 10px white;
+}
+
+
+.pressed {
+  transform: scale(0.9);
+  filter: brightness(150%);
+  box-shadow: 0 0 60px white;
+}
+
+.streak::after {
+  content: '';
+  position: absolute;
+  inset-block-start: -50%;
+  inset-inline-start: -50%;
+  inline-size: 200%;
+  block-size: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.6) 10%, transparent 60%);
+  animation: pulse 0.3s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.game-over {
+  background: #3a0000;
+}
+
+
+#neonCanvas {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 100vw;
+  block-size: 100vh;
+  z-index: -1;
+  pointer-events: none;
+}
+
+
+.game-container {
+  text-align: center;
+  padding-block-start: 60px;
+  z-index: 1;
+}
+
+.realm-title {
+  font-size: 4rem;
+  color: #0ff;
+  text-shadow: 0 0 10px #0ff, 0 0 20px #0ff;
+}
+
+.realm-tagline {
+  font-size: 1.2rem;
+  color: #ccc;
+  margin-block-end: 30px;
+}
+
+.instruction-button {
+  padding: 10px 20px;
+  font-size: 16px;
+  background: transparent;
+  border: 2px solid #0ff;
+  color: #0ff;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: 0.3s;
+  margin: 20px;
+}
+
+.instruction-button:hover {
+  background-color: #0ff;
+  color: #000;
+}
+
+.how-to-play {
+  display: none;
+  max-inline-size: 500px;
+  margin: 20px auto;
+  background: rgba(0, 255, 255, 0.1);
+  border: 1px solid #0ff;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: start;
+}
+
+.game-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 150px);
+  grid-gap: 30px;
+  justify-content: center;
+  margin-block-start: 30px;
+}
+
+
+#level-title {
+  margin-block-start: 40px;
+  font-size: 1.5rem;
+}
+
+.back-button {
+  display: inline-block;
+  margin-block-start: 40px;
+  text-decoration: none;
+  color: #0ff;
+  font-size: 1.1rem;
+  border: 1px solid #0ff;
+  padding: 10px 20px;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.back-button:hover {
+  background: #0ff;
+  color: #000;
+}

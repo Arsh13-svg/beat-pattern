@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Select Your Rhythm Zone</title>
+  <link rel="stylesheet" href="selector.css" />
+</head>
+<body>
+  <div class="selector-container">
+    <h1 class="title">Select Your Rhythm Zone</h1>
+
+    <div class="realms">
+      <a href="core-pulse/index.html" class="realm" data-realm="core-pulse">
+        <h2>Core Pulse</h2>
+        <div class="tagline">The Origin of All Patterns</div>
+      </a>
+
+      <a href="echo-void/index.html" class="realm locked" data-realm="echo-void">
+        <h2>Echo Void</h2>
+        <div class="tagline">Where Silence Remembers</div>
+      </a>
+
+      <a href="neon-pulse/index.html" class="realm locked" data-realm="neon-pulse">
+        <h2>Neon Pulse</h2>
+        <div class="tagline">Where Light Becomes Rhythm</div>
+      </a>
+
+      <a href="glitch-grid/index.html" class="realm locked" data-realm="glitch-grid">
+        <h2>Glitch Grid</h2>
+        <div class="tagline">Patterns on the Edge of Error</div>
+      </a>
+
+      <a href="mystic-bloom/index.html" class="realm locked" data-realm="mystic-bloom">
+        <h2>Mystic Bloom</h2>
+        <div class="tagline">Where Rhythm Finds Magic</div>
+      </a>
+
+      <a href="quantum-drift/index.html" class="realm locked" data-realm="quantum-drift">
+        <h2>Quantum Drift</h2>
+        <div class="tagline">Rhythms of Space-Time Flow</div>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const realmOrder = [
+      "core-pulse",
+      "echo-void",
+      "neon-pulse",
+      "glitch-grid",
+      "mystic-bloom",
+      "quantum-drift"
+    ];
+
+   let unlockedRealms = ["core-pulse","echo-void", "neon-pulse", "glitch-grid", "mystic-bloom", "quantum-drift"]; 
+    //Check which realms are completed and unlock next
+    for (let i = 0; i < realmOrder.length - 1; i++) {
+      const currentRealm = realmOrder[i];
+      const nextRealm = realmOrder[i + 1];
+      const completed = localStorage.getItem(`${currentRealm}-completed`);
+      if (completed === "true" && !unlockedRealms.includes(nextRealm)) {
+        unlockedRealms.push(nextRealm);
+      }
+    }
+
+    // Update the UI based on unlocked realms
+    document.querySelectorAll('.realm').forEach(realm => {
+      const realmKey = realm.dataset.realm;
+
+      if (realm.classList.contains("locked")) {
+        if (unlockedRealms.includes(realmKey)) {
+          realm.classList.remove("locked");
+        } else {
+          realm.addEventListener("click", (e) => {
+            e.preventDefault();
+            alert("This realm is currently locked.");
+          });
+        }
+      }
+    });
+  </script>
+</body>
+</html>

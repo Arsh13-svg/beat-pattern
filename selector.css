@@ -1,0 +1,146 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(160deg, #fce4ec 0%, #f3e5f5 30%, #e0f7fa 60%, #f1f8e9 100%);
+  background-size: cover;
+  color: #444;
+  text-align: center;
+  min-block-size: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.selector-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  max-inline-size: 1200px;
+  inline-size: 100%;
+}
+
+.title {
+  font-size: 3rem;
+  margin-block-end: 40px;
+  letter-spacing: 2px;
+  color: #7b1fa2;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.realms {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  justify-items: center;
+  inline-size: 100%;
+  max-inline-size: 900px;
+}
+
+.realm {
+  inline-size: 220px;
+  block-size: 220px;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 25px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+  text-align: center;
+}
+
+.realm:hover {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  transform: translateY(-5px);
+}
+
+.realm:nth-child(1) h2 {
+  color: #ad1457;
+}
+
+.realm:nth-child(2) h2 {
+  color: #00695c;
+}
+
+.realm:nth-child(3) h2 {
+  color: #4527a0;
+}
+
+.realm:nth-child(4) h2 {
+  color: #ef6c00;
+}
+
+.realm:nth-child(5) h2 {
+  color: #2e7d32;
+}
+
+.realm:nth-child(6) h2 {
+  color: #3949ab; /* Deep indigo for a cosmic feel */
+}
+
+
+.realm h2 {
+  margin: 0;
+  font-size: 1.6rem;
+  margin-block-end: 10px;
+  font-family: 'Georgia', serif;
+}
+
+.tagline {
+  font-size: 0.95rem;
+  color: #555;
+  font-style: italic;
+  line-height: 1.4;
+  padding: 0 10px;
+}
+
+.locked {
+  opacity: 0.35;
+  pointer-events: none;
+  filter: grayscale(1);
+  box-shadow: none;
+}
+.realm img {
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: 15px;
+  margin-block-end: 15px;
+}
+.realm h2 {
+  font-family: 'Arial', sans-serif;
+  font-weight: bold;
+}
+
+.realm .tagline {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.85rem;
+  color: #666;
+  margin-block-start: 5px;
+}
+
+a.realm {
+  text-decoration: none;
+  color: inherit;
+}
+
+
+@media (max-width: 768px) {
+  .realms {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .realms {
+    grid-template-columns: 1fr;
+  }
+}

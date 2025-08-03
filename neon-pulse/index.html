@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Neon Pulse</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- Neon Background Canvas -->
+  <canvas id="neonCanvas"></canvas>
+
+  <div class="game-container">
+
+    <!-- Header -->
+    <div class="realm-header">
+      <h1 class="realm-title">Neon Pulse</h1>
+      <p class="realm-tagline">Where Light Follows Sound</p>
+    </div>
+
+    <!-- Settings Toggles -->
+    <div class="toggle-settings">
+      <label>
+        <input type="checkbox" id="speedToggle">
+        Speed Mode
+      </label>
+      <label>
+        <input type="checkbox" id="glitchToggle">
+        Glitch Mode
+      </label>
+      <label>
+        <input type="checkbox" id="trainingToggle">
+        Training Mode
+      </label>
+    </div>
+
+    <!-- How to Play -->
+    <button class="instruction-button" onclick="toggleHowToPlay(event)">How to Play</button>
+    <div class="how-to-play" id="howToPlay">
+      <h3>⚡ Enter the Circuit</h3>
+      <p>Lights surge. Sounds pulse.</p>
+      <p><strong>Watch. Hear. React.</strong></p>
+      <p>Neon Pulse is about electric precision — master the tempo and chase the pulse.</p>
+      <p><em>Each flash is a signal. Each signal, a beat. Beat the Pattern.</em></p>
+    </div>
+
+    <!-- Game Buttons -->
+   <div class="container">
+      <button class="neon-button pink" id="pink"></button>
+      <button class="neon-button teal" id="teal"></button>
+      <button class="neon-button orange" id="orange"></button>
+      <button class="neon-button violet" id="violet"></button>
+      </div>
+
+      
+
+    <!-- Game Level -->
+    <p id="level-title">Press Any Key To Start</p>
+
+    <!-- Back -->
+    <a href="../selector.html" class="back-button">← Back to Selector</a>
+
+  </div>
+
+  <script src="script.js"></script>
+
+  <!-- Instruction Toggle Script + Canvas Neon FX -->
+  <script>
+    function toggleHowToPlay(event) {
+      event.stopPropagation();
+      const box = document.getElementById("howToPlay");
+      box.style.display = box.style.display === "block" ? "none" : "block";
+    }
+
+    // Glowing streaks background
+    const canvas = document.getElementById("neonCanvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const streaks = [];
+
+    for (let i = 0; i < 100; i++) {
+      streaks.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        l: Math.random() * 80 + 20,
+        s: Math.random() * 2 + 0.5,
+        c: `hsl(${Math.random() * 360}, 100%, 60%)`
+      });
+    }
+
+    function animate() {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.1)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (let s of streaks) {
+        ctx.beginPath();
+        ctx.strokeStyle = s.c;
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(s.x, s.y + s.l);
+        ctx.stroke();
+
+        s.y += s.s;
+        if (s.y > canvas.height) {
+          s.y = -s.l;
+          s.x = Math.random() * canvas.width;
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+
+</body>
+</html>

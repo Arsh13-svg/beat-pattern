@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quantum Drift – Beat the Pattern</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="realm-header">
+    <h1>Quantum Drift</h1>
+    <p class="realm-tagline">Rhythms of Space-Time Flow</p>
+    <button id="howToPlayBtn" class="how-to-play-btn">How to Play</button>
+  </div>
+
+  <!-- Modal -->
+  <div id="howToPlayModal" class="modal-overlay">
+    <div class="modal-content">
+      <h2 class="modal-title">⏳ How to Play</h2>
+      <p class="modal-description">
+        Time bends. Space echoes. Patterns ripple.<br><br>
+        You're drifting across dimensions where rhythm obeys no laws.<br><br>
+        Sequences warp, reverse, and pulse with cosmic delay.<br><br>
+        Keep track of the flow — even when time doesn’t.<br><br>
+        <strong>One echo, One beat, One Gravity Shift at a time.</strong>
+      </p>
+      <button id="closeModal" class="close-btn">Close</button>
+    </div>
+  </div>
+
+  <div class="game-settings">
+    <button id="toggleModeBtn">🔄 Switch to Classic Mode</button>
+    <button id="hintBtn">🔁 Quantum Echo (Hint)</button>
+  </div>
+
+  <div class="scoreboard">
+    <p>Level: <span id="level">0</span></p>
+    <p>Score: <span id="score">0</span></p>
+    <p>High Score: <span id="highScore">0</span></p>
+  </div>
+
+  <div id="button-grid">
+    <div class="color-btn" id="pink"></div>
+    <div class="color-btn" id="green"></div>
+    <div class="color-btn" id="orange"></div>
+    <div class="color-btn" id="lavender"></div>
+  </div>
+
+  <!-- Status and Start Hint -->
+  <p id="statusText" class="start-hint hidden">Press any key to start</p>
+
+  <!-- Freeze energy centered below -->
+  <div class="energy-bar-container center">
+    <label>⚡ Freeze Energy:</label>
+    <div class="energy-bar"><div class="fill" id="energyFill"></div></div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <button id="freezeBtn" >🧊 Time Freeze</button>
+  </div>
+
+  <!-- Back Button -->
+  <div class="back-container">
+    <a href="../selector.html" class="btn back-btn glow">Back to Selector</a>
+  </div>
+
+  <canvas id="cosmicCanvas"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>
