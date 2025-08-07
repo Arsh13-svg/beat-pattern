@@ -121,6 +121,8 @@ body {
   font-weight: bold;
   cursor: pointer;
   transition: 0.3s ease;
+  align-items: center;
+  align-self: center;
 }
 
 .close-btn:hover {

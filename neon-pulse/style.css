@@ -212,3 +212,11 @@ h1 {
   background: #0ff;
   color: #000;
 }
+
+
+
+.glitch-fake {
+  filter: hue-rotate(180deg) brightness(1.8);
+  box-shadow: 0 0 10px red, 0 0 20px yellow;
+  transform: scale(1.1) rotate(5deg);
+}
